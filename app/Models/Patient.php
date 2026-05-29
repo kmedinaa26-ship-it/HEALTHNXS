@@ -1,22 +1,9 @@
 <?php
-
 namespace App\Models;
-
 use Illuminate\Database\Eloquent\Model;
 
-class Patient extends Model
-{
-    protected $fillable = ['name', 'status', 'bed_id', 'insurance_id'];
-
-    // Relación: Un paciente pertenece a una cama
-    public function bed()
-    {
-        return $this->belongsTo(Bed::class);
-    }
-
-    // Relación: Un paciente pertenece a una aseguradora
-    public function insurance()
-    {
-        return $this->belongsTo(Insurance::class);
-    }
+class Patient extends Model {
+    protected $fillable = ['name', 'curp', 'age', 'gender', 'status', 'diagnosis', 'allergies'];
+    
+    public function bed() { return $this->hasOne(Bed::class); }
 }
